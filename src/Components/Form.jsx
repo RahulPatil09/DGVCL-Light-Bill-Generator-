@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./index.css";
+import "./style.css";
 import { useNavigate } from "react-router-dom";
 
 function Form() {
@@ -78,101 +78,259 @@ function Form() {
   const handleSubmit = (e) => {
     e.preventDefault();
     navigate("/Bill", { state : formData  });
-    alert(`Phone number submitted: ${phoneNumber}`)
   };
 
   return (
-    <div className="container">
-      <h1>DGVCL BILL APPLICATION FORM</h1>
-      <div className="container2">
-      <form onSubmit={handleSubmit}>
+    <>
+      {/* Header */}
+      <header className="app-header">
+        <div className="header-content">
+          <div>
+            <h1 className="header-title">
+              <span className="header-icon">⚡</span>
+              Electricity Bill Generator
+            </h1>
+            <p className="header-subtitle">Professional Billing Management System</p>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <div className="container">
+        <div className="container2">
+          {/* Form Header */}
+          <div className="form-header">
+            <h2 className="form-title">DGVCL Bill Application Form</h2>
+            <p className="form-description">Enter customer details and billing information to generate electricity bill</p>
+          </div>
+
+          <form onSubmit={handleSubmit}>
 
         <h3>Customer Details</h3>
-        Customer Name :<input type="text" name="Name" placeholder="Name" 
-        value={formData.Name} onChange={handleChange} />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="Name">Customer Name:</label>
+            <input type="text" id="Name" name="Name" placeholder="Enter your name" 
+            value={formData.Name} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="Address">Customer Address:</label>
+            <input type="text" id="Address" name="Address" placeholder="Enter your address" 
+            value={formData.Address} onChange={handleChange} />
+          </div>
+        </div>
 
-         Customer Address:<input type="text" name="Address" placeholder="Address" 
-        value={formData.Address} onChange={handleChange} /> <br />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="City">City:</label>
+            <input type="text" id="City" name="City" placeholder="Enter city" 
+            value={formData.City} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="CensusCode">Census Code:</label>
+            <input type="number" id="CensusCode" name="CensusCode" placeholder="Census Code" 
+            value={formData.CensusCode} onChange={handleChange} />
+          </div>
+        </div>
 
-        City : <input type="text" name="City" placeholder="City" 
-        value={formData.City} onChange={handleChange} />
-
-        Census Code:<input type="number" name="CensusCode" placeholder="Census Code" 
-        value={formData.CensusCode} onChange={handleChange} /> <br />
-
-        Fedder code<input type="number" name="FeederCode" placeholder="Feeder Code" 
-        value={formData.FeederCode} onChange={handleChange} />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="FeederCode">Feeder Code:</label>
+            <input type="number" id="FeederCode" name="FeederCode" placeholder="Feeder Code" 
+            value={formData.FeederCode} onChange={handleChange} />
+          </div>
+        </div>
 
         <h3>Bill Information</h3>
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="SubDivisionName">Sub Division Name:</label>
+            <input type="text" id="SubDivisionName" name="SubDivisionName" placeholder="Sub Division" 
+            value={formData.SubDivisionName} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="MobileNo">Mobile No:</label>
+            <input type="number" id="MobileNo" name="MobileNo" placeholder="Mobile No" 
+            value={formData.MobileNo} onChange={handleChange} pattern="[0-9]{10}" 
+            title="Phone number must be 10 digits" required />
+          </div>
+        </div>
 
-        SubDivisionName:<input type="text" name="SubDivisionName" placeholder="Sub Division" 
-        value={formData.SubDivisionName} onChange={handleChange} />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="RouteCode">Route Code:</label>
+            <input type="number" id="RouteCode" name="RouteCode" placeholder="Route Code" 
+            value={formData.RouteCode} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="BillMonth">Bill Month:</label>
+            <input type="month" id="BillMonth" name="BillMonth" 
+            value={formData.BillMonth} onChange={handleChange} />
+          </div>
+        </div>
 
-        MobileNo:<input type="number" name="MobileNo" placeholder="Mobile No" 
-        value={formData.MobileNo} onChange={handleChange} pattern="[0-9]{10}" 
-        title="Phone number must be 10 digits"
-        required/> <br />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="BillDate">Bill Date:</label>
+            <input type="date" id="BillDate" name="BillDate" 
+            value={formData.BillDate} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="DueDate">Due Date:</label>
+            <input type="date" id="DueDate" name="DueDate" 
+            value={formData.DueDate} onChange={handleChange} />
+          </div>
+        </div>
 
-        RouteCode<input type="number" name="RouteCode" placeholder="Route Code" 
-        value={formData.RouteCode} onChange={handleChange} />
-        BillMonth<input type="month" name="BillMonth" 
-        value={formData.BillMonth} onChange={handleChange} /> <br />
-
-        BillDate:<input type="date" name="BillDate" 
-        value={formData.BillDate} onChange={handleChange} />
-
-        DueDate:<input type="date" name="DueDate" 
-        value={formData.DueDate} onChange={handleChange} />
-
-        From Date  <input type="date" name="FromDate" 
-        value={formData.FromDate} onChange={handleChange} /> <br />
-        
-        ToDate<input type="date" name="ToDate" 
-        value={formData.ToDate} onChange={handleChange} /> <br />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="FromDate">From Date:</label>
+            <input type="date" id="FromDate" name="FromDate" 
+            value={formData.FromDate} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="ToDate">To Date:</label>
+            <input type="date" id="ToDate" name="ToDate" 
+            value={formData.ToDate} onChange={handleChange} />
+          </div>
+        </div>
 
         <h3>Meter Details</h3>
-        
-        ConsumerNo: <input type="text" name="ConsumerNo" placeholder="Consumer No" 
-        value={formData.ConsumerNo} onChange={handleChange} />
-        MeterNo: <input type="number" name="MeterNo" placeholder="Meter No" 
-        value={formData.MeterNo} onChange={handleChange} /> <br />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="ConsumerNo">Consumer No:</label>
+            <input type="text" id="ConsumerNo" name="ConsumerNo" placeholder="Consumer No" 
+            value={formData.ConsumerNo} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="MeterNo">Meter No:</label>
+            <input type="number" id="MeterNo" name="MeterNo" placeholder="Meter No" 
+            value={formData.MeterNo} onChange={handleChange} />
+          </div>
+        </div>
 
-        SecurityDeposite:<input type="number" name="SecurityDeposite" placeholder="Security Deposit" 
-        value={formData.SecurityDeposite} onChange={handleChange} />
-        Phase<input type="text" name="Phase" placeholder="Phase" value={formData.Phase} onChange={handleChange} /><br />
-        MF<input type="number" name="MF" placeholder="MF" value={formData.MF} onChange={handleChange} />
-        Max Demand<input type="number" name="MAXDemand" placeholder="Max Demand" value={formData.MAXDemand} onChange={handleChange} /> <br />
-        Meter Rent Code<input type="number" name="MeterRentCode" placeholder="Meter Rent Code" value={formData.MeterRentCode} onChange={handleChange} />
-        HP/KW<input type="number" name="HPKW" placeholder="HP/KW" value={formData.HPKW} onChange={handleChange} /> <br />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="SecurityDeposite">Security Deposit:</label>
+            <input type="number" id="SecurityDeposite" name="SecurityDeposite" placeholder="Security Deposit" 
+            value={formData.SecurityDeposite} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="Phase">Phase:</label>
+            <input type="text" id="Phase" name="Phase" placeholder="Phase" value={formData.Phase} onChange={handleChange} />
+          </div>
+        </div>
+
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="MF">MF:</label>
+            <input type="number" id="MF" name="MF" placeholder="MF" value={formData.MF} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="MAXDemand">Max Demand:</label>
+            <input type="number" id="MAXDemand" name="MAXDemand" placeholder="Max Demand" value={formData.MAXDemand} onChange={handleChange} />
+          </div>
+        </div>
+
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="MeterRentCode">Meter Rent Code:</label>
+            <input type="number" id="MeterRentCode" name="MeterRentCode" placeholder="Meter Rent Code" value={formData.MeterRentCode} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="HPKW">HP/KW:</label>
+            <input type="number" id="HPKW" name="HPKW" placeholder="HP/KW" value={formData.HPKW} onChange={handleChange} />
+          </div>
+        </div>
 
         <h3>Units</h3>
-        Current Unit:<input type="number" name="CurrentReadingUnit" placeholder="Current Unit" value={formData.CurrentReadingUnit} onChange={handleChange} />
-        Past Unit <input type="number" name="PastReadingUnit" placeholder="Past Unit" value={formData.PastReadingUnit} onChange={handleChange} /><br />
-        Consumption<input type="number" name="ConsumptionUnit" placeholder="Consumption" value={formData.ConsumptionUnit} onChange={handleChange} /><br />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="CurrentReadingUnit">Current Unit:</label>
+            <input type="number" id="CurrentReadingUnit" name="CurrentReadingUnit" placeholder="Current Unit" value={formData.CurrentReadingUnit} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="PastReadingUnit">Past Unit:</label>
+            <input type="number" id="PastReadingUnit" name="PastReadingUnit" placeholder="Past Unit" value={formData.PastReadingUnit} onChange={handleChange} />
+          </div>
+        </div>
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="ConsumptionUnit">Consumption:</label>
+            <input type="number" id="ConsumptionUnit" name="ConsumptionUnit" placeholder="Consumption" value={formData.ConsumptionUnit} onChange={handleChange} />
+          </div>
+        </div>
 
         <h3>Charges</h3>
-        Fixed Charge<input type="number" name="FixedCharge" placeholder="Fixed Charge" value={formData.FixedCharge} onChange={handleChange} />
-        Energy Charge<input type="number" name="EnergyCharge" placeholder="Energy Charge" value={formData.EnergyCharge} onChange={handleChange} /><br />
-        FuelCharge:<input type="number" name=" FuelCharge" placeholder=" FuelCharge" value={formData. FuelCharge} onChange={handleChange} />
-        ElectrictyDuty:<input type="number" name="ElectrictyDuty" placeholder="ElectrictyDuty" value={formData.ElectrictyDuty} onChange={handleChange} /><br />
-        TMT:<input type="number" name="TMT" placeholder="TMT" value={formData.TMT} onChange={handleChange} />
-        TotalBill:<input type="number" name="TotalBill" placeholder="TotalBill" value={formData.TotalBill} onChange={handleChange} /><br />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="FixedCharge">Fixed Charge:</label>
+            <input type="number" id="FixedCharge" name="FixedCharge" placeholder="Fixed Charge" value={formData.FixedCharge} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="EnergyCharge">Energy Charge:</label>
+            <input type="number" id="EnergyCharge" name="EnergyCharge" placeholder="Energy Charge" value={formData.EnergyCharge} onChange={handleChange} />
+          </div>
+        </div>
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="FuelCharge">Fuel Charge:</label>
+            <input type="number" id="FuelCharge" name="FuelCharge" placeholder="Fuel Charge" value={formData.FuelCharge} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="ElectrictyDuty">Electricity Duty:</label>
+            <input type="number" id="ElectrictyDuty" name="ElectrictyDuty" placeholder="Electricity Duty" value={formData.ElectrictyDuty} onChange={handleChange} />
+          </div>
+        </div>
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="TMT">TMT:</label>
+            <input type="number" id="TMT" name="TMT" placeholder="TMT" value={formData.TMT} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="TotalBill">Total Bill:</label>
+            <input type="number" id="TotalBill" name="TotalBill" placeholder="Total Bill" value={formData.TotalBill} onChange={handleChange} />
+          </div>
+        </div>
 
 
         <h3>Bill Details</h3>
-        Unit MAY:<input type="number" name="UnitMay" placeholder="UnitMay" value={formData.UnitMay} onChange={handleChange} /><br />
-        UnitJuly:<input type="number" name="UnitJuly" placeholder="UnitJuly" value={formData.UnitJuly} onChange={handleChange} />
-          UnitSep:<input type="number" name="UnitSep" placeholder="UnitSep" value={formData.UnitSep} onChange={handleChange} /><br />
-           Amount May:<input type="number" name="AMay" placeholder="AMay" value={formData.AMay} onChange={handleChange} />
-            Amount July:<input type="number" name="AJuly" placeholder="AJuly" value={formData.AJuly} onChange={handleChange} /> <br />
-             Amount Sep:<input type="number" name="ASep" placeholder="ASep" value={formData.ASep} onChange={handleChange} /><br />
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="UnitMay">Unit May:</label>
+            <input type="number" id="UnitMay" name="UnitMay" placeholder="Unit May" value={formData.UnitMay} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="UnitJuly">Unit July:</label>
+            <input type="number" id="UnitJuly" name="UnitJuly" placeholder="Unit July" value={formData.UnitJuly} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="UnitSep">Unit Sep:</label>
+            <input type="number" id="UnitSep" name="UnitSep" placeholder="Unit Sep" value={formData.UnitSep} onChange={handleChange} />
+          </div>
+        </div>
+        <div className="form-row">
+          <div className="form-group">
+            <label htmlFor="AMay">Amount May:</label>
+            <input type="number" id="AMay" name="AMay" placeholder="Amount May" value={formData.AMay} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="AJuly">Amount July:</label>
+            <input type="number" id="AJuly" name="AJuly" placeholder="Amount July" value={formData.AJuly} onChange={handleChange} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="ASep">Amount Sep:</label>
+            <input type="number" id="ASep" name="ASep" placeholder="Amount Sep" value={formData.ASep} onChange={handleChange} />
+          </div>
+        </div>
 
 
 
         <button type="submit" className="button">Submit</button>
-      </form>
+          </form>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

@@ -89,3 +89,19 @@ input {
 }
 
 
+.Button1{
+  width: 150px;
+  height: 50px;
+  border-radius: 5px;
+  margin-left: 850px;
+  margin-top: 30px;
+  margin-bottom: 30px;
+  font-size: large;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  
+}
+
+.Button1:hover{
+  background-color: rgb(23, 196, 23);
+}
+

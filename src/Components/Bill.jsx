@@ -1,12 +1,13 @@
-
 import { jsPDF } from 'jspdf'
 import { useLocation } from 'react-router-dom'
 import logo from './logo.png'
 import scanner from './scanner.png'
+import img3 from './img3.jpg'
 
 import logo2 from './logo2.jpg'
 import React, { useRef } from 'react'
 import html2canvas from 'html2canvas'
+import './style.css'
 
 
 
@@ -103,419 +104,249 @@ function Bill() {
   } = location.state;
 
   return (
-    <div ref={componentRef} className='maindiv'>
-      
-      <table border={1} className='mainTable' >
-        <tbody>
-          <tr>
-           
-            <td rowSpan={2} colSpan={2}><img src={logo} style={{}} height={200} width={180}alt="" className='' /></td>
-            <td colSpan={9} style={{textAlign:'center'}}><h1 className='heading1'>Dakshin Gujarat Vij Comapny Limited </h1><br />
-                 <h3 style={{marginTop:'-20px'}} >Reg Office : Urja Nana Varcha Road, Kapodra Surat, 305-006</h3> 
-                 <h4 className='heading3'>CIN:U40102020003 GSTNO:23A10293303002 website:www.dgvcl.com</h4>
-                 </td>
-          </tr>
-          
-            <tr>
-            <td colSpan={6} style={{textAlign:'center'}}>Electricity Consumtion Bill</td>
-            <td colSpan={2} style={{textAlign:'center'}}>Helpline No</td>
-           
-          </tr>
-          <tr>
-            <td colSpan={5} rowSpan={8}  style={{fontFamily:'ui-monospace', fontSize:'large',}} className='Username'>
-                 {Name}<br/> Address: {Address} <br /> City: {City} <br /> Census Code: {CensusCode} <br />  Feeder Code: {FeederCode}
-            </td>
-            <td width={500}> SubDivisionName </td>
-            <td colSpan={2} width={200}>{SubDivisionName}</td>
-            <td colSpan={2}>1234-12293-129 <br /></td>
-            </tr>
-            <tr>
-              <td>Mobile No</td>
-              <td width={200} colSpan={2}>{MobileNo}</td>
-              <td rowSpan={7} colSpan={2} > <img src={scanner} alt="scanner" height={100} width={100} style={{marginLeft:'5px'}}/></td>
-            </tr>
-            <tr>
-              <td>Route Code:</td>
-              <td colSpan={2}>{RouteCode}</td>
-            </tr>
-            <tr>
-             <td>Bill Month</td>
-             <td colSpan={2}>{BillMonth}</td>
-            </tr>
-             
-             <tr>
-              <td>Bill Date</td>
-              <td colSpan={2}>{BillDate}</td>
-             </tr>
+    <>
+      {/* Header */}
+      <header className="app-header">
+        <div className="header-content">
+          <div>
+            <h1 className="header-title">
+              <span className="header-icon">⚡</span>
+              Electricity Bill Generator
+            </h1>
+            <p className="header-subtitle">Professional Billing Management System</p>
+          </div>
+        </div>
+      </header>
 
-             <tr>
-              <td>Due Date</td>
-              <td colSpan={2}>{DueDate}</td>
-             </tr>
+      {/* Main Content */}
+      <div className="maindiv">
+        <div className="bill-container">
+          {/* Bill Header */}
+          <div className="bill-header">
+            <h2 className="bill-title">Dakshin Gujarat Vij Company Limited</h2>
+            <p className="bill-subtitle">Electricity Consumption Bill</p>
+          </div>
 
-             <tr>
-              <td colSpan={3} style={{textAlign:'center'}}> Duration of Meter Reading</td>
-             </tr>
-             <tr>
-              <td colSpan={3} width={400}>
-                From Date : {FromDate} to Date {ToDate} 
-              </td>
-             </tr>
-       
-          <tr>
-              <td colSpan={2}> Consumer No</td>
-              <td >{ConsumerNo}</td>
-              <td colSpan={2} style={{textAlign:'center'}}>Bill No</td>
-              <td height={20}></td>
-              <td style={{textAlign:'center'}}>ind.type</td>
-              <td style={{textAlign:'center'}}>Secuity Deposit</td>
-              <td style={{textAlign:'center'}}> Sensional Indicator</td>
-              <td style={{textAlign:'center'}}>Days</td>
-             </tr>
-          <tr>
-            <td colSpan={2}>Meter No:</td>
-            <td>{MeterNo}</td>
-            <td colSpan={2} style={{textAlign:'center'}}>Tarif</td>
-            <td style={{textAlign:'center'}} >NRGP</td>
-            <td></td>
-            <td style={{textAlign:'center'}}>{SecurityDeposite}</td>
-            <td></td>
-            <td></td>
-          </tr>
-          <tr>
-            <td style={{textAlign:'center'}}>Phase:</td>
-            <td style={{textAlign:'center'}} width={70}>MF</td>
-            <td style={{textAlign:'center'}}>Meter Status</td>
-            <td style={{textAlign:'center'}}>MAX Demand</td>
-            <td style={{textAlign:'center'}} width={300}>Feeder Code</td>
-            <td style={{textAlign:'center'}}>Meter Rent Code</td>
-            <td style={{textAlign:'center'}}>HP/KW</td>
-            <td style={{textAlign:'center'}}>Lock IND</td>
-            <td colSpan={2}style={{textAlign:'center'}}>Lock Days</td>
-          </tr>
-          <tr>
-            <td style={{textAlign:'center'}} height={30} width={20}>{Phase}</td>
-            <td style={{textAlign:'center'}} height={30} width={20}>{MF}</td>
-            <td></td>
-            <td style={{textAlign:'center'}}height={30} width={20}>{MAXDemand}</td>
-            <td></td>
-            <td style={{textAlign:'center'}}height={30} width={20}>{MeterRentCode}</td>
-            <td style={{textAlign:'center'}}height={30} width={20}>{HPKW}</td>
-            <td height={30} width={20}></td>
-            <td colSpan={2}height={30} width={20}></td>
-          </tr>
-          <tr>
-            <td colSpan={2} height={30} width={20}></td>
-            <td style={{textAlign:'center'}}>Unit</td>
-            <td style={{textAlign:'center'}}>Reactive Unit</td>
-            <td style={{textAlign:'center'}}>Peak Unit</td>
-            <td style={{textAlign:'center'}}>Off Peack Unit</td>
-            <td style={{textAlign:'center'}}>Sr.No</td>
-            <td style={{textAlign:'center'}}>Bill Details</td>
-            <td colSpan={2 } style={{textAlign:'center'}}>Rs Ps</td>
-          </tr>
+          {/* Bill Content */}
+          <div ref={componentRef} className="bill-content">
+            <div className="bill-container">
+              {/* Bill Header */}
+              <div className="bill-header-section">
+                <div className="bill-header-top">
+                  <div className="company-info">
+                    <img src={logo} alt="Company Logo" className="company-logo" />
+                    <div>
+                      <h2 className="company-name">Dakshin Gujarat Vij Company Limited</h2>
+                      <p className="company-address">Reg Office: Urja Nana Varcha Road, Kapodra Surat, 395006</p>
+                      <p className="company-details">CIN: U40102020003 | GST: 23A10293303002 | www.dgvcl.com</p>
+                    </div>
+                  </div>
+                  <div className="bill-meta">
+                    <h1 className="bill-title">ELECTRICITY BILL</h1>
+                    <div className="bill-dates">
+                      <p><strong>Bill Number:</strong> {BillMonth || "2024-001"}</p>
+                      <p><strong>Bill Date:</strong> {BillDate || new Date().toLocaleDateString()}</p>
+                      <p><strong>Due Date:</strong> {DueDate || "N/A"}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-          <tr>
-            <td colSpan={2} height={30}> Current Reading</td>
-            <td>{CurrentReadingUnit}</td>
-            <td>{CurrentReadingReactiveUnit}</td>
-            <td></td>
-            <td>{OffPeakCurrentReadingUnit}</td>
-            <td style={{textAlign:'center'}}>1.</td>
-            <td >Fixed Charges</td>
-            <td colSpan={2}>{ FixedCharge}</td>
-          </tr>
+              {/* Customer Information Section */}
+              <div className="customer-section">
+                <h3 className="section-title">Customer Information</h3>
+                <div className="customer-info-grid">
+                  <div className="info-item">
+                    <label>Customer Name:</label>
+                    <span>{Name || "N/A"}</span>
+                  </div>
+                  <div className="info-item">
+                    <label>Meter Number:</label>
+                    <span>{MeterNo || "N/A"}</span>
+                  </div>
+                  <div className="info-item">
+                    <label>Consumer Number:</label>
+                    <span>{ConsumerNo || "N/A"}</span>
+                  </div>
+                  <div className="info-item">
+                    <label>Mobile Number:</label>
+                    <span>{MobileNo || "N/A"}</span>
+                  </div>
+                  <div className="info-item full-width">
+                    <label>Address:</label>
+                    <span>{Address || "N/A"}, {City || "N/A"}</span>
+                  </div>
+                  <div className="info-item">
+                    <label>Billing Period:</label>
+                    <span>{FromDate || "N/A"} to {ToDate || "N/A"}</span>
+                  </div>
+                  <div className="info-item">
+                    <label>Sub Division:</label>
+                    <span>{SubDivisionName || "N/A"}</span>
+                  </div>
+                </div>
+              </div>
 
-          <tr>
-            <td colSpan={2} height={30}>Past Reading</td>
-            <td>{PastReadingUnit}</td>
-            <td>{PastReadingReactiveUnit}</td>
-            <td></td>
-            <td>{OffPeakPastReadingUnit}</td>
-            <td style={{textAlign:'center'}}>2.</td>
-            <td>Energy Charges</td>
-            <td colSpan={2}>{ EnergyCharge}</td>
-          </tr>
+              {/* Consumption Details Table */}
+              <div className="consumption-section">
+                <h3 className="section-title">Consumption Details</h3>
+                <table className="consumption-table">
+                  <thead>
+                    <tr>
+                      <th>Description</th>
+                      <th>Units Consumed</th>
+                      <th>Rate Per Unit</th>
+                      <th>Amount (₹)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Current Reading Units</td>
+                      <td>{CurrentReadingUnit || "0"}</td>
+                      <td>₹{EnergyCharge ? (EnergyCharge / (ConsumptionUnit || 1)).toFixed(2) : "0.00"}</td>
+                      <td>₹{EnergyCharge || "0.00"}</td>
+                    </tr>
+                    <tr>
+                      <td>Past Reading Units</td>
+                      <td>{PastReadingUnit || "0"}</td>
+                      <td>-</td>
+                      <td>-</td>
+                    </tr>
+                    <tr>
+                      <td>Total Consumption</td>
+                      <td className="highlight">{ConsumptionUnit || "0"}</td>
+                      <td>-</td>
+                      <td>-</td>
+                    </tr>
+                    <tr>
+                      <td>Fixed Charges</td>
+                      <td>-</td>
+                      <td>-</td>
+                      <td>₹{FixedCharge || "0.00"}</td>
+                    </tr>
+                    <tr>
+                      <td>Fuel Charges</td>
+                      <td>-</td>
+                      <td>-</td>
+                      <td>₹{FuelCharge || "0.00"}</td>
+                    </tr>
+                    <tr>
+                      <td>Electricity Duty</td>
+                      <td>-</td>
+                      <td>-</td>
+                      <td>₹{ElectrictyDuty || "0.00"}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
 
-          <tr>
-            <td colSpan={2}> Consumption</td>
-            <td>{ConsumptionUnit}</td>
-            <td>{ConsumptionReactiveUnit}</td>
-            <td></td>
-            <td style={{textAlign:'center'}}>0</td>
-            <td style={{textAlign:'center'}}>3</td>
-            <td>Minimum charges/Ujala EMI </td>
-            <td colSpan={2}>0.00</td>
-          </tr>
+              {/* Bill Summary Section */}
+              <div className="summary-section">
+                <h3 className="section-title">Bill Summary</h3>
+                <div className="summary-grid">
+                  <div className="summary-left">
+                    <div className="summary-item">
+                      <label>Total Units Consumed:</label>
+                      <span>{ConsumptionUnit || "0"} Units</span>
+                    </div>
+                    <div className="summary-item">
+                      <label>Average Consumption:</label>
+                      <span>{Average || "0"} Units/Day</span>
+                    </div>
+                    <div className="summary-item">
+                      <label>Security Deposit:</label>
+                      <span>₹{SecurityDeposite || "0.00"}</span>
+                    </div>
+                  </div>
+                  <div className="summary-right">
+                    <div className="amount-calculation">
+                      <div className="calc-item">
+                        <label>Subtotal:</label>
+                        <span>₹{(parseFloat(FixedCharge || 0) + parseFloat(EnergyCharge || 0) + parseFloat(FuelCharge || 0) + parseFloat(ElectrictyDuty || 0)).toFixed(2)}</span>
+                      </div>
+                      <div className="calc-item">
+                        <label>Taxes & Other Charges:</label>
+                        <span>₹{(parseFloat(TMT || 0) - (parseFloat(FixedCharge || 0) + parseFloat(EnergyCharge || 0) + parseFloat(FuelCharge || 0) + parseFloat(ElectrictyDuty || 0))).toFixed(2)}</span>
+                      </div>
+                      <div className="calc-item total-amount">
+                        <label>Total Amount:</label>
+                        <span>₹{TotalBill || "0.00"}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-          <tr>
-            <td colSpan={2} height={30}>Bidirectional</td>
-            <td style={{textAlign:'center'}}>Import</td>
-            <td style={{textAlign:'center'}}>Export</td>
-            <td style={{textAlign:'center'}}>{PeakBiDirectionalMeterUnit}</td>
-            <td style={{textAlign:'center'}}>Export-Tod</td>
-            <td style={{textAlign:'center'}}>4</td>
-            <td style={{textAlign:'center'}}>Reactive charge</td>
-            <td colSpan={2}style={{textAlign:'center'}}>0.00</td>
-          </tr>
+              {/* Previous Bills History */}
+              {(UnitMay || UnitJuly || UnitSep) && (
+                <div className="history-section">
+                  <h3 className="section-title">Previous Three Months History</h3>
+                  <table className="history-table">
+                    <thead>
+                      <tr>
+                        <th>Month</th>
+                        <th>Units Consumed</th>
+                        <th>Amount (₹)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {UnitMay && (
+                        <tr>
+                          <td>May</td>
+                          <td>{UnitMay}</td>
+                          <td>₹{AMay || "0.00"}</td>
+                        </tr>
+                      )}
+                      {UnitJuly && (
+                        <tr>
+                          <td>July</td>
+                          <td>{UnitJuly}</td>
+                          <td>₹{AJuly || "0.00"}</td>
+                        </tr>
+                      )}
+                      {UnitSep && (
+                        <tr>
+                          <td>September</td>
+                          <td>{UnitSep}</td>
+                          <td>₹{ASep || "0.00"}</td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              )}
 
-
-          <tr>
-            <td colSpan={2} height={30}>Current Reading</td>
-            <td>0</td>
-            <td>0</td>
-            <td></td>
-            <td></td>
-            <td style={{textAlign:'center'}}>5</td>
-            <td>TOU Charge</td>
-            <td colSpan={2}></td>
-          </tr>
-
-          <tr>
-            <td colSpan={2}> Past Reading</td>
-            <td>0</td>
-            <td>0</td>
-            <td></td>
-            <td></td>
-            <td style={{textAlign:'center'}}>6</td>
-            <td>Fuel Charge @ 2.3</td>
-            <td colSpan={2}>{FuelCharge}</td>
-          </tr>
-
-          <tr>
-            <td colSpan={2} height={30}>Consumtion</td>
-            <td>0</td>
-            <td>0</td>
-            <td></td>
-            <td></td>
-            <td style={{textAlign:'center'}}>7</td>
-            <td>Electricty Duty</td>
-            <td colSpan={2}>{ElectrictyDuty}</td>
-          </tr>
-
-
-          <tr>
-            <td colSpan={2} height={30}></td>
-            <td>Night Unit</td>
-            <td>Solar Gen Units</td>
-            <td></td>
-            <td></td>
-            <td style={{textAlign:'center'}}>8</td>
-            <td>Meter Rent</td>
-            <td colSpan={2}></td>
-          </tr>
-
-
-
-          <tr>
-            <td colSpan={2}>Current Reading</td>
-            <td>{NightUnitCurrentReadingUnit}</td>
-            <td></td>
-            <td colSpan={2} style={{textAlign:'center'}}>Max Demand</td>
-           
-            <td style={{textAlign:'center'}}>9</td>
-            <td>Fuse disc Ammount</td>
-            <td colSpan={2}>0.0</td>
-          </tr>
-
-
-          <tr>
-            <td colSpan={2}>Past Reading</td>
-            <td>{NightUnitPastReadingUnit}</td>
-            <td>{SolarGenUnitsPastReading}</td>
-            <td>off Peack Max Demand</td>
-           <td>0</td>
-            <td style={{textAlign:'center'}}>10</td>
-            <td>DPC</td>
-            <td colSpan={2}>0</td>
-          </tr>
-
-
-          
-          <tr>
-            <td colSpan={2}>Consumtion</td>
-            <td></td>
-            <td></td>
-            <td>Night Max Demand</td>
-           <td>0</td>
-            <td style={{textAlign:'center'}}>11</td>
-            <td>total Ammount</td>
-            <td colSpan={2}>0</td>
-          </tr>
-
-           <tr>
-            <td colSpan={2}>Ujala</td>
-            <td>installment</td>
-            <td> Ammount</td>
-            <td>Temporry End Date</td>
-           <td></td>
-            <td style={{textAlign:'center'}}>12</td>
-            <td>Priivsionl Bill</td>
-            <td colSpan={2}>0.0</td>
-          </tr>
-
-          <tr>
-            <td colSpan={2}>bulb</td>
-            <td></td>
-            <td></td>
-            <td>ED Exemption Date</td>
-           <td></td>
-            <td style={{textAlign:'center'}}>13</td>
-            <td>Discount/Rebate</td>
-            <td colSpan={2}>0</td>
-          </tr>
-
-
-          <tr>
-            <td colSpan={2}>Tube Light</td>
-            <td></td>
-            <td></td>
-            <td>Recovarable deposite</td>
-            <td></td>
-            
-            <td style={{textAlign:'center'}}>14</td>
-            <td>Total Amount</td>
-            <td colSpan={2}>{TMT}</td>
-          </tr>
-
-          <tr>
-            <td colSpan={2} height={30}>fan</td>
-            <td>  </td>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td rowSpan={2} style={{textAlign:'center'}}>15</td>
-            <td rowSpan={2}>Arreas AS On <br /> 01-10-2025</td>
-            <td rowSpan={2} colSpan={2}> 2229.0</td>
-          </tr>
-
-          <tr>
-            <td colSpan={2}> Total</td>
-            <td></td>
-            <td></td>
-            <td> Solar Scheme</td>
-            <td></td>
-          </tr>
-
-          <tr>
-            <td colSpan={2}> total consumtion</td>
-            <td>{TotalConsumption}</td>
-            <td colSpan={2}> Total Comapny charge</td>
-            <td>{TotalComapanyCharge}</td>
-            <td style={{textAlign:'center'}}>16</td>
-            <td>Solar Purchrchse Rate @ </td>
-            <td colSpan={2}> 0.00</td>
-          </tr>
-
-          <tr>
-            <td colSpan={2}> Average </td>
-            <td>{Average}</td>
-            <td colSpan={2}>Average Max.Demand</td>
-            <td>{AaverageMaxDemand}</td>
-            <td style={{textAlign:'center'}}>17</td>
-            <td>solar Banking Charge</td>
-            <td colSpan={2}>0.00</td>
-          </tr>
-
-          <tr>
-            <td colSpan={2}>Advance Interesrt</td>
-            <td>{0}</td>
-            <td colSpan={2}>Advance Interest Date</td>
-            <td></td>
-            <td style={{textAlign:'center'}}>18</td>
-            <td>Total Ammount</td>
-            <td colSpan={2}>2997.0</td>
-          </tr>
-
-          <tr>
-            <td colSpan={6} rowSpan={8}><img src={logo2} alt="" width={1000} height={400} style={{marginLeft:"20px"}}/></td>
-            <td style={{textAlign:'center'}}>19</td>
-            <td>govt.relif</td>
-            <td colSpan={2}> 0.00</td>
-          </tr>
-
-          <tr>
-            <td style={{textAlign:'center'}}>20</td>
-            <td>total Amt</td>
-            <td colSpan={2}> 2997</td>
-          </tr>
-
-          <tr>
-            <td style={{textAlign:'center'}}>21</td>
-            <td>total payment</td>
-            <td colSpan={2}>0.00</td>
-          </tr>
-
-          <tr>
-            <td style={{textAlign:'center'}}>22</td>
-            <td>Adjusment</td>
-            <td colSpan={2}>0.00</td>
-          </tr>
-
-           <tr>
-            <td style={{textAlign:'center'}}>23</td>
-            <td>Trrif/ffaass</td>
-            <td colSpan={2}>0.00</td>
-          </tr>
-
-           <tr>
-            <td style={{textAlign:'center'}}>24</td>
-            <td>Total Bill</td>
-            <td colSpan={2}>{TotalBill}</td>
-          </tr>
-
-          <tr>
-            <td colSpan={2}>Theft Arrers</td>
-            <td colSpan={2}>Ligition Arrerars</td>
-          </tr>
-          
-          <tr>
-            <td colSpan={2}>0.00</td>
-            <td colSpan={2}>0.00</td>
-          </tr>
-
-          <tr>
-            <td  colSpan={6} style={{textAlign:'center'}}> Details Of last three bills</td>
-            <td colSpan={4} rowSpan={4}> Lorem, ipsum dolor sit amet consectetur adipisicing elit. Officia sed <br />
-             aperiam facilis vel doloribus quos provident, et deserunt libero ad praesentium, eos repellendus <br />
-             repudiandae consectetur! Debitis labore voluptatem at architecto?</td> 
-           </tr>
-           <tr>
-            <td colSpan={2}>Month</td>
-            <td width={300}>May</td>
-            <td width={300}>july</td>
-            <td colSpan={2}>Sepetember</td>
-           </tr>
-
-           <tr>
-            <td colSpan={2}>Unit</td>
-            <td>{ UnitMay}</td>
-            <td>{UnitJuly}</td>
-            <td colSpan={2}>{UnitSep}</td>
-           </tr>
-
-           <tr>
-            <td colSpan={2}>Ammount</td>
-            <td>{AMay}</td>
-            <td>{AJuly}</td>
-            <td colSpan={2}>{ASep}</td>
-           </tr>
-
-           <tr>
-            <td colSpan={10} style={{textAlign:'center',fontFamily:'monospace'}}> This is a system genrated statment, so no signature is required. For further detiails please contatct our nearest subdivision</td>
-           </tr>
-
-        </tbody>
+              {/* Footer Section */}
+              <div className="bill-footer">
+                <div className="footer-content">
+                  <div className="footer-left">
+                    <h4>Payment Information</h4>
+                    <p>Please pay the bill before the due date to avoid late payment charges.</p>
+                    <p>Payment modes: Online, Cash, Cheque, or Demand Draft</p>
+                  </div>
+                  <div className="footer-right">
+                    <div className="qr-code">
+                      <img src={scanner} alt="QR Code" className="qr-image" />
+                      <p>Scan to pay</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="footer-note">
+                  <p><strong>Thank You!</strong> For choosing DGVCL as your electricity provider.</p>
+                  <p className="system-note">This is a system-generated bill. No signature required.</p>
+                  <p>For any queries, please contact our nearest subdivision office.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
         
-        
-
-     
-      <button onClick={handleDownloadPdf} style={{backgroundColor:'green', } }>
-      Download PDF
-    </button>
-
-    </table>
-  </div>
+        {/* Download Button */}
+        <button onClick={handleDownloadPdf} className="Button1">
+          Download PDF
+        </button>
+      </div>
+    </>
   )
 }
 
